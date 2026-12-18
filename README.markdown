@@ -171,6 +171,10 @@ In terms of entropy, this means we are actually doubling the "unique element cou
 "Apple"):
 `log2(2 * count_of_elements)`
 
+Note, this extra bit is credited only when the word modifier uses a 50:50 chance
+(the default). If MbToggleCaseFirst is configured with a probability pool size
+other than 2, the word modification is not credited with any entropy.
+
 
 Issues or questions?
 --------------------

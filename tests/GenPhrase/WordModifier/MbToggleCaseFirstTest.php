@@ -35,4 +35,38 @@ class GenPhrase_WordModifier_MbToggleCaseFirstTest extends PHPUnit_Framework_Tes
 
         $this->assertEquals($expected, $test);
     }
+
+    public function testDefaultWordCountMultiplierIsTwo()
+    {
+        $obj = new GenPhrase\WordModifier\MbToggleCaseFirst();
+
+        $this->assertSame(2, $obj->getWordCountMultiplier());
+    }
+
+    public function testWordCountMultiplierIsTwoWhenProbabilityPoolSizeIsTwo()
+    {
+        $obj = new GenPhrase\WordModifier\MbToggleCaseFirst(null, 2);
+
+        $this->assertSame(2, $obj->getWordCountMultiplier());
+    }
+
+    /**
+     * @dataProvider providerNonUniformProbabilityPoolSizes
+     */
+    public function testWordCountMultiplierIsOneWhenProbabilityPoolSizeIsNotTwo($probabilityPoolSize)
+    {
+        $obj = new GenPhrase\WordModifier\MbToggleCaseFirst(null, $probabilityPoolSize);
+
+        $this->assertSame(1, $obj->getWordCountMultiplier());
+    }
+
+    public function providerNonUniformProbabilityPoolSizes()
+    {
+        return array(
+            array(3),
+            array(4),
+            array(10),
+            array(100),
+        );
+    }
 }

@@ -36,7 +36,12 @@ class MbToggleCaseFirst implements WordModifierInterface
      * 
      * If $probabilityPoolSize is 3, we fetch a number in the range 0-2, so
      * there is a 1/3 change to modify the word. Etc.
-     * 
+     *
+     * Only $probabilityPoolSize of 2 (50:50 chance) doubles the number of
+     * equally likely outcomes per word. With any other pool size the
+     * modification is not credited with any entropy, i.e. the word count
+     * multiplier will be 1.
+     *
      * @param RandomInterface $randomProvider
      * @param int $probabilityPoolSize 
      */
@@ -49,6 +54,11 @@ class MbToggleCaseFirst implements WordModifierInterface
         $this->_randomProvider = $randomProvider;
         
         $this->_probabilityPoolSize = (int) $probabilityPoolSize;
+
+        // Credit one bit of entropy per word only when the modification
+        // happens on a 50:50 chance. Otherwise the outcomes are not uniformly
+        // distributed and crediting a full bit would overestimate the entropy.
+        $this->_wordCountMultiplier = ($this->_probabilityPoolSize === 2) ? 2 : 1;
     }
 
 
@@ -99,7 +109,8 @@ class MbToggleCaseFirst implements WordModifierInterface
     }
     
     /**
-     * 
+     * Returns 2 if $probabilityPoolSize is 2, otherwise 1.
+     *
      * @return int The multiplier
      */
     public function getWordCountMultiplier()

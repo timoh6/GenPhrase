@@ -1,6 +1,10 @@
 CHANGELOG
 =========
 
+* 1.2.2 (???)
+
+ * [SECURITY] MbToggleCaseFirst::getWordCountMultiplier() now returns 2 only when the probability pool size is 2, otherwise 1. Previously a non-default pool size (e.g. 10) was always credited one bit per word, causing passphrases to contain less entropy than requested. The default configuration is not affected. (Thanks Lukmana!)
+
 * 1.2.1 (2017-03-06)
 
  * [SECURITY] Use space character to separate words even if disableSeparators() is set to true. This fixes a security bug when words collide, i.e. "act orbit" and "actor bit" both gets returned as "actorbit". With the default word list this inflicts a slightly non-uniform distribution. The Diceware list is not affected by this bug. (Thanks Solar Designer!)

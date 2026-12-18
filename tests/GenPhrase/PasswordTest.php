@@ -153,6 +153,25 @@ class GenPhrase_PasswordTest extends PHPUnit_Framework_TestCase
         $password = $obj->generate(50);
         $this->assertEquals('test test test test test test test test test test test test', $password);
     }
+
+    public function testNonUniformWordModifierIsNotCreditedWithEntropy()
+    {
+        // With the default 4096 word list each word gives 12 bits. A 50:50
+        // word modifier adds one bit (13 bits per word), so 52 bits needs
+        // four words. A word modifier with a probability pool size of 10 must
+        // not be credited with a full bit, so 52 bits needs five words.
+        $wordModifier = new GenPhrase\WordModifier\MbToggleCaseFirst(null, 10);
+        $obj = new GenPhrase\Password(new GenPhrase\WordlistHandler\Filesystem(), $wordModifier);
+        $obj->disableSeparators(true);
+
+        $this->assertCount(5, explode(' ', $obj->generate(52)));
+
+        $wordModifier = new GenPhrase\WordModifier\MbToggleCaseFirst(null, 2);
+        $obj = new GenPhrase\Password(new GenPhrase\WordlistHandler\Filesystem(), $wordModifier);
+        $obj->disableSeparators(true);
+
+        $this->assertCount(4, explode(' ', $obj->generate(52)));
+    }
     
     public function testMakesSenseToUseSeparators()
     {
