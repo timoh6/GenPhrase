@@ -1,7 +1,7 @@
 CHANGELOG
 =========
 
-* 1.2.2 (???)
+* 1.2.2 (2026-12-18)
 
  * [SECURITY] MbToggleCaseFirst::getWordCountMultiplier() now returns 2 only when the probability pool size is 2, otherwise 1. Previously a non-default pool size (e.g. 10) was always credited one bit per word, causing passphrases to contain less entropy than requested. The default configuration is not affected. (Thanks Lukmana!)
 
